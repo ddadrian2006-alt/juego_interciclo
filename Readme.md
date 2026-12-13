@@ -11,7 +11,9 @@
 
   Para el segundo modo de juego, la idea es una carrera de entre dos jugadores
     también competitiva, pero con un límete de distancia y con frenos (al 
-    chocarse con vehículos)
+    chocarse con vehículos).
+
   
+## La parte de la tarea del 13 de dic 
 
 
