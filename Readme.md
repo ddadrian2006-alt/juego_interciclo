@@ -9,11 +9,22 @@
     en cambio para el solitario son los controles de toda la vidas, con la "w",
     "a","s", "d", y el "ratón"). 
 
-  Para el segundo modo de juego, la idea es una carrera de entre dos jugadores
+    Para el segundo modo de juego, la idea es una carrera de entre dos jugadores
     también competitiva, pero con un límete de distancia y con frenos (al 
     chocarse con vehículos).
+
+    Finalmente, he decidido hacer el juego de los zombies, y el de carreras omitirlo de esta forma me centraré más 
+    en este juego para que sea mejor y no en varios, como dijo una vez Julio César: "Prefiero ser un mercader de 
+    una tribu..." (abarcar y satisfacer a pocos BIEN), "... que buscar satisfacer a toda Roma con poco", es decir;
+    mejorar el juego de zombies (hacer algo lo mejor posible) en vez de hacer dos cosas que sean imperfectas.
+
+
 
   
 ## La parte de la tarea del 13 de dic 
 
+
+
+
+## USO DE IA
 
