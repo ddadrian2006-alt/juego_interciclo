@@ -23,8 +23,13 @@
   
 ## La parte de la tarea del 13 de dic 
 
-
+He continuado con el css pero no me vi con tiempo de terminar esta actividad, y realizar el resto de actividades que no me
+ van a dar tiempo en una semana, hasta usar la ia desde la línea 2018 hasta la 355
 
 
 ## USO DE IA
 
+- La he usado para la creación del juego
+
+- Para la contiunación del css pero no de la página del html completa, la parte anterior está hecha por mí y la posterior
+a la vista
