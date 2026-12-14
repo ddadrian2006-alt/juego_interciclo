@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación interciclo - juego 2d - Adrián Durán Durán</title>
+<style>
+    :root {
+        --bd-dark: #090d16;
+        --bd-card: #121927;
+        --bd-card-hover: #182236;
+        --accent-green: #22c55e;
+        --accent-red: #ef4444;
+        --accent-amber: #f59e0b;
+        --accent-blue: #38bdf8;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border-subtle: rgba(255, 255, 255, 0.8);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+        background-color: var(--bd-dark);
+        color: var(--text-main);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2.5rem 1.5rem;
+        background-image:
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%),
+            radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.08) 0%, rgba(34, 197, 94, 0) 60%);
+    }
+
+    @keyframes pulseGlow {
+        0%, 100% {
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.25);
+        }
+        50% {
+            box-shadow: 0 0 28px rgba(34, 197, 94, 0.55);
+        }
+    }
+
+    @keyframes floatSlow {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-6px);
+        }
+    }
+
+    .wrapper {
+        max-width: 960px;
+        width: 100%;
+    }
+
+    .hero {
+        background: linear-gradient(145deg, #131c2e, #0e1422);
+        border: 1px solid var(--border-subtle);
+        border-top: 4px solid var(--accent-green);
+        border-radius: 16px;
+        padding: 2.5rem 2rem;
+        margin-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        animation: pulseGlow 4s infinite ease-in-out;
+    }
+
+    .badge-row {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .badge {
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.3rem 0.75rem;
+        background-color: rgba(34, 197, 94, 0.15);
+        color: var(--accent-green);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .badge.secondary {
+        background-color: rgba(56, 189, 248, 0.12);
+        color: var(--accent-blue);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hero h1 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+    }
+
+    .hero h1 span {
+        color: var(--accent-green);
+    }
+
+    .author-meta {
+        font-size: 1rem;
+        color: var(--text-muted);
+    }
+
+    .author-meta strong {
+        color: var(--text-main);
+    }
+
+    .section-card {
+        background-color: rgba(15, 23, 42, 0.7);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: #ffffff;
+    }
+
+    .section-title .icon {
+        font-size: 1.1rem;
+        color: var(--accent-green);
+        animation: floatSlow 3s infinite ease-in-out;
+        background-color: rgba(34, 197, 94, 0.15);
+        border-radius: 8px;
+        height: 34px;
+        width: 34px;
+        justify-content: center;
+        align-items: center;
+        display: inline-flex;
+    }
+
+    .intro-text {
+        font-size: 1.02rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+    }
+
+    .ideas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .idea-card {
+        background-color: rgba(15, 23, 42, 0.7);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .idea-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(34, 197, 94, 0.2);
+    }
+
+    .idea-card.featured {
+        position: relative;
+        border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .idea-card.featured:hover {
+        border-color: var(--accent-green);
+    }
+
+    .idea-card.secondary-idea {
+        border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .idea-card.secondary-idea:hover {
+        border-color: var(--accent-amber);
+    }
+
+    .tag-principal {
+        background-color: var(--accent-green);
+        color: #052e16;
+        border-radius: 6px;
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.25rem 0.5rem;
+        margin-bottom: 0.75rem;
+        width: fit-content;
+    }
+
+    .tag-alternativa {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        background-color: rgba(245, 158, 11, 0.2);
+        color: var(--accent-amber);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+        margin-bottom: 0.75rem;
+        width: fit-content;
+    }
+
+    .idea-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.65rem;
+        color: #ffffff;
+    }
+
+    .idea-card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Sub-modos y controles */
+    .modes-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+    }
+
+    .modes-list li {
+        background-color: rgba(255, 255, 255, 0.03);
+        border-left: 3px solid var(--accent-green);
+        padding: 0.75rem 0.9rem;
+        border-radius: 0 8px 8px 0;
+        font-size: 0.92rem;
+    }
+
+    .modes-list li.coop-note {
+        border-left-color: var(--accent-blue);
+    }
+
+    .modes-list li.race-detail {
+        border-left-color: var(--accent-amber);
+    }
+
+    .kbd-group {
+        display: inline-flex;
+        gap: 0.25rem;
+        vertical-align: middle;
+        margin: 0 0.2rem;
+    }
+
+    kbd {
+        background-color: #1e293b;
+        border: 1px solid #475569;
+        border-bottom-width: 3px;
+        border-radius: 5px;
+        color: #f8fafc;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.1rem 0.45rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .alert-note {
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        background-color: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+        color: #fca5a5;
+        font-size: 0.88rem;
+    }
+
+    .quote-note {
+        margin-top: 1.5rem;
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+        background-color: rgba(245, 158, 11, 0.08);
+        border-left: 4px solid var(--accent-amber);
+        color: #e2e8f0;
+        font-size: 0.93rem;
+    }
+
+    .quote-note strong {
+        color: var(--accent-amber);
+    }
+
+    /* Bitácora / Tarea del 13 de diciembre */
+    .log-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 1px solid var(--border-subtle);
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .date-pill {
+        background-color: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .checklist {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+    }
+
+    .check-item {
+        background-color: rgba(15, 23, 42, 0.6);
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        padding: 1rem;
+        transition: border-color 0.2s ease;
+    }
+
+    .check-item:hover {
+        border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .check-item h4 {
+        color: var(--accent-blue);
+        font-size: 0.95rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .check-item p {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+    }
+
+    footer {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        margin-top: 0.5rem;
+    }
+</style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <header class="hero">
+            <div class="badge-row">
+                <span class="badge">Proyecto Interciclo</span>
+                <span class="badge secondary">1° DAM Desarrollo de Aplicaciones Multiplataforma</span>
+            </div>
+
+            <h1>Presentación del Primer Juego: <span>Supervivencia 2D</span></h1>
+
+            <p class="author-meta">Desarrollado por <strong>Adrián Durán Durán</strong> - Diseño de mecánicas, modos de juego y planteamiento inicial.</p>
+        </header>
+
+        <!-- SECCIÓN 1: INICIO E IDEAS -->
+        <section class="section-card">
+            <h2 class="section-title">
+                <span class="icon">🎮</span>
+                Inicio e ideas del proyecto
+            </h2>
+
+            <p class="intro-text">
+                El objetivo de este proyecto para la jornada de interciclo es diseñar y programar un videojuego en <strong>2D</strong> jugable en el navegador. Durante la fase de conceptualización se plantearon dos propuestas principales, quedando el juego de supervivencia de zombis como propuesta principal.
+            </p>
+
+            <div class="ideas-grid">
+                <!-- IDEA 1: PRIMER JUEGO (ZOMBIES) -->
+                <article class="idea-card featured">
+                    <div>
+                        <span class="tag-principal">Idea 1 · Juego Principal</span>
+                        <h3>Supervivencia de Zombis 2D</h3>
+                        <p>
+                            Juego de acción y supervivencia en 2D donde el objetivo es resistir oleadas y alcanzar la máxima puntuación posible, adaptado tanto para jugar solo como acompañado.
+                        </p>
+
+                        <ul class="modes-list">
+                            <li>
+                                <strong>Modo Solitario:</strong>
+                                Controles clásicos de PC utilizando
+                                <span class="kbd-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+                                para el movimiento y el <strong>Ratón</strong> para apuntar y disparar.
+                            </li>
+                            <li class="coop-note">
+                                <strong>Modo Dos Jugadores (Competición o Compañerismo):</strong> Permite competir por ver quién consigue la mayor puntuación o colaborar en equipo <strong>sin fuego amigo</strong>.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="alert-note">
+                        <strong>Inconveniente detectado:</strong> El modo de juego de dos jugadores presenta la necesidad de compartir un mismo teclado.
+                    </div>
+                </article>
+
+                <!-- IDEA 2: COMPETICIÓN ENTRE DOS JUGADORES -->
+                <article class="idea-card secondary-idea">
+                    <div>
+                        <span class="tag-alternativa">Idea 2 · Juego Alternativo</span>
+                        <h3>Competición entre dos jugadores 2D</h3>
+                        <p>
+                            Segunda idea planteada al inicio del proyecto, descartada finalmente para centrar el desarrollo en la propuesta principal.
+                        </p>
+
+                        <ul class="modes-list">
+                            <li class="race-detail">
+                                <strong>Modo Competición:</strong> Dos jugadores compiten en un entorno 2D para ver quién alcanza primero un objetivo o supera al otro en puntuación, utilizando controles compartidos en el mismo teclado.
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="quote-note">
+                <strong>Nota:</strong> La idea de un juego de competición entre dos jugadores fue descartada debido a la limitación de compartir un mismo teclado, lo que podría afectar la experiencia de juego.
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 Adrián Durán Durán. Todos los derechos reservados.
+        </footer>
+    </div>
+</body>
+</html>
