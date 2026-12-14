@@ -124,7 +124,7 @@ transform: translateY(-6px);
 }
 
 .section-card {
-    background-color: var(--bd-card);
+    background-color: rgba(15,23,42,0.7);
     border: 1px solid var(--border-subtle);
     border-radius: 14px;
     padding: 2rem;
@@ -144,4 +144,74 @@ transform: translateY(-6px);
 .section-title .icon {
     font-size: 1.1rem;
     color: var(--accent-green);
+    animation: floatSlow 3s infinite ease-in-out;
+    background-color:rgba (34,197,94,0.15);
+    border-radius: 8px;
+    height:34 px;
+    width:34 px;
+    justify-content:center;
+    align-items:center;
+    display: inline-flex;
+
+
+}
+
+
+.intro-text {
+    font-size: 1.02rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+
+.ideas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.idea-card {
+    background-color: rgba(15,23,42,0.7);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+
+}
+
+.idea-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(34, 197, 94, 0.2);
+}
+
+.idea-card.featured {
+    position: relative;
+    border-color: rgba(34, 197, 94, 0.1);
+}
+
+.idea-card.featured:hover {
+    border-color: var(--accent-green);
+
+
+}
+
+.idea-card.secondary-idea:hover {
+    border-color: var(--accent-amber);
+    
+}
+.tag-principal {
+    background-color: var(--accent-green);
+    color: #052e16;
+    border-radius: 6px;
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding:0.25rem 0.5rem;
+    margin-bottom: 0.75rem;
+    width: fit-content;
 }
