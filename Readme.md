@@ -1,4 +1,4 @@
-## Inicio e ideas 
+## Inicio e ideas (13 de dic)
 
   En este proyecto del interciclo, yo, Adrián Durán Durán de primero de dam voy
     a presentar un juego, la idea es conseguir un juego en 2d pero tengo dos
@@ -21,7 +21,7 @@
 
 
   
-## La parte de la tarea del 13 de dic 
+## La parte de la tarea del 14 de dic 
 
 He continuado con el css pero no me vi con tiempo de terminar esta actividad, y realizar el resto de actividades que no me
  van a dar tiempo en una semana, hasta usar la ia desde la línea 2018 hasta la 355
